@@ -1,6 +1,3 @@
-## This fork is to fix a few bugs that present itself when trying to build a CIA file of Tube3DS on Windows through MSYS2...nothing else changed
-
-
 # Tube3DS
 
 An unofficial, modern YouTube client for the Nintendo 3DS. Search, watch with
