@@ -187,8 +187,7 @@ if ! done_ bannertool; then
     -DVERSION_MAJOR=1 -DVERSION_MINOR=2 -DVERSION_MICRO=0 \
 source/*.cpp source/3ds/*.cpp source/pc/*.cpp hostbuild/*.o -o "$TOOLS/bin/bannertool.exe"
 
-cp "$TOOLS/bin/bannertool.exe" "$TOOLS/bin/bannertool"
   mark bannertool
-fi
+fi 
 
 log "All dependencies ready in $DEPS"
