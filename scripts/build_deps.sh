@@ -157,7 +157,15 @@ if ! done_ makerom; then
   cd Project_CTR/makerom
   "${HOSTENV[@]}" make deps -j"$JOBS"
   "${HOSTENV[@]}" make -j"$JOBS"
-  cp "$(find bin -type f -name makerom | head -1)" "$TOOLS/bin/makerom"
+MAKEROM_BIN="$(find bin -type f \( -name makerom -o -name makerom.exe \) | head -1)"
+
+if [ -z "$MAKEROM_BIN" ]; then
+    echo "ERROR: couldn't find makerom executable"
+    exit 1
+fi
+
+cp "$MAKEROM_BIN" "$TOOLS/bin/makerom"
+cp "$MAKEROM_BIN" "$TOOLS/bin/makerom.exe" 2>/dev/null || true
   mark makerom
 fi
 
@@ -177,8 +185,9 @@ if ! done_ bannertool; then
   done
   "${HOSTENV[@]}" c++ -O2 -w -std=c++11 -Isource -Isource/3ds -Isource/pc \
     -DVERSION_MAJOR=1 -DVERSION_MINOR=2 -DVERSION_MICRO=0 \
-    source/*.cpp source/3ds/*.cpp source/pc/*.cpp hostbuild/*.o -o "$TOOLS/bin/bannertool"
+source/*.cpp source/3ds/*.cpp source/pc/*.cpp hostbuild/*.o -o "$TOOLS/bin/bannertool.exe"
+
   mark bannertool
-fi
+fi 
 
 log "All dependencies ready in $DEPS"

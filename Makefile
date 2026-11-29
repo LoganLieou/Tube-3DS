@@ -34,8 +34,15 @@ CIA_BANNER_IMAGE	:=	assets/banner.png
 CIA_BANNER_AUDIO	:=	assets/banner.wav
 CIA_RSF				:=	assets/app.rsf
 CIA_TOOLS			:=	$(CURDIR)/deps/tools/bin
-MAKEROM				?=	$(if $(wildcard $(CIA_TOOLS)/makerom),$(CIA_TOOLS)/makerom,makerom)
-BANNERTOOL			?=	$(if $(wildcard $(CIA_TOOLS)/bannertool),$(CIA_TOOLS)/bannertool,bannertool)
+MAKEROM             ?=  $(firstword \
+                        $(wildcard $(CIA_TOOLS)/makerom) \
+                        $(wildcard $(CIA_TOOLS)/makerom.exe) \
+                        makerom)
+
+BANNERTOOL          ?=  $(firstword \
+                        $(wildcard $(CIA_TOOLS)/bannertool) \
+                        $(wildcard $(CIA_TOOLS)/bannertool.exe) \
+                        bannertool)
 
 # Locally built dependencies (see scripts/build_deps.sh)
 DEPS_PREFIX	:=	$(CURDIR)/deps/prefix
